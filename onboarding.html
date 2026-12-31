@@ -155,7 +155,7 @@
       <h2>Shop Setup &amp; Data Migration Intake Form</h2>
       <div class="sub">Sent directly to Oddo-Motive Services LLC so we can configure your exact edition and transfer your data with zero downtime.</div>
 
-      <form id="intake-form" action="https://formsubmit.co/oddomotive.joe@gmail.com" method="POST">
+      <form id="intake-form" action="https://formsubmit.co/oddomotive.joe@gmail.com" method="POST" autocomplete="off">
         <input type="hidden" name="_subject" id="inp-subject" value="New OddoMotive Paid Shop Onboarding Intake!" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
@@ -329,6 +329,15 @@
     document.getElementById("inp-subject").value = paid
       ? `PAID OddoMotive Onboarding (${plan.toUpperCase()})!`
       : `OddoMotive Free Trial / Setup Request (${plan.toUpperCase()})`;
+
+    function clearIntakeForm() {
+      const f = document.getElementById("intake-form");
+      if (!f) return;
+      f.reset();
+      if (sel && LABELS[plan]) sel.value = plan;
+    }
+    clearIntakeForm();
+    window.addEventListener("pageshow", clearIntakeForm);
 
     document.getElementById("intake-form").addEventListener("submit", async (e) => {
       e.preventDefault();
