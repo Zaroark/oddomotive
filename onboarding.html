@@ -182,6 +182,10 @@
               <option value="Not sure - recommend best option">Not sure &mdash; recommend best option on our call</option>
             </select>
           </label>
+          <label class="field full">
+            <span>Referred by Sales Rep (Code or Email &mdash; Optional)</span>
+            <input type="text" name="referred_by_rep" id="inp-ref" placeholder="Leave blank if direct, or enter your sales rep's code / email" />
+          </label>
         </div>
 
         <div class="sec-title">2. Shop Identity &amp; Billing Defaults</div>
@@ -333,11 +337,14 @@
       ? `PAID OddoMotive Onboarding (${plan.toUpperCase()})!`
       : `OddoMotive Free Trial / Setup Request (${plan.toUpperCase()})`;
 
+    const savedRef = (qs.get("ref") || qs.get("rep") || localStorage.getItem("oddomotive_ref") || "").trim();
+    const refInput = document.getElementById("inp-ref");
     function clearIntakeForm() {
       const f = document.getElementById("intake-form");
       if (!f) return;
       f.reset();
       if (sel && LABELS[plan]) sel.value = plan;
+      if (refInput && savedRef) refInput.value = savedRef;
     }
     clearIntakeForm();
     window.addEventListener("pageshow", clearIntakeForm);

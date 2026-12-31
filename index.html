@@ -1180,6 +1180,107 @@
         btn.textContent = "Send Demo Request →";
       }
     });
+
+    // -----------------------------------------------------------------------
+    // 4. Sales Rep / Partner Referral Tracking (60-Day Attribution -> Stripe)
+    // -----------------------------------------------------------------------
+    (function initReferralTracking() {
+      const KEY = "oddomotive_ref";
+      const EXP_KEY = "oddomotive_ref_exp";
+      const TTL_MS = 60 * 24 * 60 * 60 * 1000; // 60 days
+      const qs = new URLSearchParams(location.search);
+      const fromUrl = (qs.get("ref") || qs.get("rep") || "").trim();
+
+      function readSaved() {
+        try {
+          const exp = Number(localStorage.getItem(EXP_KEY) || 0);
+          if (exp && Date.now() > exp) {
+            localStorage.removeItem(KEY);
+            localStorage.removeItem(EXP_KEY);
+            return "";
+          }
+          return (localStorage.getItem(KEY) || "").trim();
+        } catch {
+          return "";
+        }
+      }
+
+      function saveRef(val) {
+        const clean = String(val || "").trim().slice(0, 80);
+        try {
+          if (clean) {
+            localStorage.setItem(KEY, clean);
+            localStorage.setItem(EXP_KEY, String(Date.now() + TTL_MS));
+            document.cookie = `oddomotive_ref=${encodeURIComponent(clean)}; path=/; max-age=${60 * 86400}; SameSite=Lax`;
+          } else {
+            localStorage.removeItem(KEY);
+            localStorage.removeItem(EXP_KEY);
+          }
+        } catch {}
+        return clean;
+      }
+
+      function applyRefToLinks(refVal) {
+        if (!refVal) return;
+        // Stripe client_reference_id strictly allows [A-Za-z0-9_-]
+        const stripeSafe = refVal.replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 64);
+        if (stripeSafe) {
+          document.querySelectorAll('a[href*="buy.stripe.com"]').forEach((a) => {
+            try {
+              const u = new URL(a.href);
+              u.searchParams.set("client_reference_id", "ref_" + stripeSafe);
+              a.href = u.toString();
+            } catch {}
+          });
+        }
+        document.querySelectorAll('a[href*="onboarding.html"]').forEach((a) => {
+          try {
+            const u = new URL(a.href, location.href);
+            u.searchParams.set("ref", refVal);
+            a.href = u.toString();
+          } catch {}
+        });
+        const demoForm = document.getElementById("demo-form");
+        if (demoForm) {
+          let hid = demoForm.querySelector('input[name="referred_by_rep"]');
+          if (!hid) {
+            hid = document.createElement("input");
+            hid.type = "hidden";
+            hid.name = "referred_by_rep";
+            demoForm.appendChild(hid);
+          }
+          hid.value = refVal;
+        }
+        // Show subtle partner attribution banner at top of page
+        if (!document.getElementById("om-ref-bar")) {
+          const bar = document.createElement("div");
+          bar.id = "om-ref-bar";
+          bar.style.cssText = "background:#3b162f;color:#fde68a;font-size:12.5px;font-weight:700;text-align:center;padding:7px 14px;border-bottom:1px solid rgba(200,134,32,0.45);";
+          bar.textContent = `Referred by OddoMotive Partner: ${refVal.toUpperCase()} — Your rep will be automatically credited on signup.`;
+          document.body.insertBefore(bar, document.body.firstChild);
+        }
+      }
+
+      const activeRef = fromUrl ? saveRef(fromUrl) : readSaved();
+      if (!activeRef) return;
+      // If visitor came with an email (?ref=rep@domain.com), resolve to their clean Stripe-safe code via Cloud API
+      if (activeRef.includes("@")) {
+        applyRefToLinks(activeRef);
+        fetch(`https://oddomotive-cloud.onrender.com/api/public/rep-check?code=${encodeURIComponent(activeRef)}`)
+          .then((r) => r.ok ? r.json() : null)
+          .then((d) => {
+            if (d && d.valid && d.code) {
+              saveRef(d.code);
+              applyRefToLinks(d.code);
+              const bar = document.getElementById("om-ref-bar");
+              if (bar) bar.textContent = `Referred by OddoMotive Partner: ${d.first_name || d.code} (${d.code}) — Automatically credited on signup.`;
+            }
+          })
+          .catch(() => {});
+      } else {
+        applyRefToLinks(activeRef);
+      }
+    })();
   </script>
 </body>
 </html>
