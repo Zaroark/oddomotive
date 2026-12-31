@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OddoMotive — Auto &amp; Fleet Repair Shop OS | Oddo-Motive Services LLC</title>
+  <meta name="description" content="OddoMotive Shop OS by Oddo-Motive Services LLC — Work orders, separated labor &amp; parts invoicing, bank smart matching, per-job tech payroll &amp; 1099-NEC, Mobile Pay QR, and white-glove QuickBooks migration." />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --slate2: #334155;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --warn-bg: #fef3c7;
+      --info: #2563eb;
+      --info-bg: #dbeafe;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 9px; background: var(--amber); color: var(--navy);
+      display: grid; place-items: center; font-weight: 900; font-size: 15px; letter-spacing: -.03em;
+    }
+    .nav-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .nav-link { font-size: 13.5px; text-decoration: none; color: #cbd5e1; font-weight: 600; }
+    .nav-link:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: .15s;
+      font-family: inherit;
+    }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 6px; }
+    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber:hover { background: var(--amber-dark); color: #fff; }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.32); }
+    .btn-outline-light:hover { background: rgba(255,255,255,.1); }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .btn-dark:hover { background: var(--slate); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { background: #15803d; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 65%);
+      color: #fff;
+      padding: 64px 24px 78px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 920px; margin: 0 auto; }
+    .pill {
+      display: inline-block; background: rgba(245,158,11,.16); color: #fcd34d;
+      border: 1px solid rgba(245,158,11,.4); padding: 4px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.02em; }
+    .hero p { font-size: 17.5px; color: #cbd5e1; max-width: 740px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-subline { margin-top: 16px; font-size: 13px; color: #94a3b8; }
+    .hero-subline a { color: #fcd34d; font-weight: 700; text-decoration: none; }
+
+    .proof-bar { max-width: 1020px; margin: -32px auto 0; padding: 0 20px; position: relative; z-index: 5; }
+    .proof-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px;
+      box-shadow: 0 12px 32px rgba(15,23,42,.08);
+    }
+    .proof-item strong { display: block; font-size: 20px; color: var(--navy); }
+    .proof-item span { font-size: 12.5px; color: var(--muted); }
+
+    section { max-width: 1120px; margin: 60px auto; padding: 0 20px; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 8px; letter-spacing: -.015em; }
+    .sec-head p { color: var(--muted); margin: 0; font-size: 15px; }
+
+    /* Interactive Guided Webinar / Walkthrough Player */
+    .tour-shell {
+      background: #0f172a;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      color: #fff;
+    }
+    .tour-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: #1e293b;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tour-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tour-progress-track { height: 4px; background: rgba(255,255,255,.12); width: 100%; }
+    .tour-progress-fill { height: 100%; background: var(--amber); width: 14.28%; transition: width .3s ease; }
+
+    .tour-steps-strip {
+      display: flex;
+      overflow-x: auto;
+      background: #111c33;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 8px 14px;
+      gap: 6px;
+    }
+    .step-tab {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: .15s;
+    }
+    .step-tab:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+    .step-tab.active { background: var(--amber); color: var(--navy); border-color: var(--amber); }
+
+    .tour-body {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      min-height: 490px;
+    }
+    @media (max-width: 880px) {
+      .tour-body { grid-template-columns: 1fr; }
+    }
+    .tour-narrator {
+      background: #131f38;
+      padding: 22px;
+      border-right: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .narrator-step-num { font-size: 11px; font-weight: 800; color: #fcd34d; text-transform: uppercase; letter-spacing: .06em; }
+    .tour-narrator h3 { margin: 6px 0 10px; font-size: 20px; line-height: 1.25; }
+    .tour-narrator p { margin: 0 0 12px; font-size: 14px; color: #cbd5e1; }
+    .try-it-tip {
+      background: rgba(245,158,11,.12);
+      border: 1px solid rgba(245,158,11,.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+    .tour-stage {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mock-chrome {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15,23,42,.08);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .mock-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .mock-content { padding: 14px; flex: 1; font-size: 13px; }
+    .mock-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .mock-kpi {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #fff;
+      cursor: pointer; transition: .15s; text-align: left; font-family: inherit;
+    }
+    .mock-kpi:hover, .mock-kpi.selected { border-color: var(--amber); background: #fffbeb; }
+    .mock-kpi small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .mock-kpi strong { font-size: 18px; color: var(--navy); }
+
+    .mock-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .mock-table th, .mock-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .mock-table th { background: #f8fafc; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: var(--ok-bg); color: #166534; }
+    .b-warn { background: var(--warn-bg); color: #92400e; }
+    .b-info { background: var(--info-bg); color: #1e40af; }
+    .b-err { background: var(--err-bg); color: #991b1b; }
+
+    /* Cards & Grids */
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+      box-shadow: 0 2px 6px rgba(15,23,42,.04);
+    }
+    .feat-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: #fef3c7; color: #b45309;
+      display: grid; place-items: center; font-size: 20px; font-weight: 800; margin-bottom: 12px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Calculator */
+    .calc-box {
+      background: var(--navy); color: #fff; border-radius: 16px; padding: 28px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: center;
+    }
+    .calc-box label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .calc-box input[type="range"] { width: 100%; accent-color: var(--amber); margin-top: 4px; }
+    .calc-stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px; }
+    .calc-big { font-size: 36px; font-weight: 900; color: #4ade80; line-height: 1.1; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch; }
+    .price-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured { border: 2px solid var(--amber); box-shadow: 0 12px 28px rgba(245,158,11,.16); }
+    .price-badge {
+      display: inline-block; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .price-amt { font-size: 38px; font-weight: 900; color: var(--navy); line-height: 1; margin: 8px 0; }
+    .price-amt small { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .price-list { list-style: none; padding: 0; margin: 0 0 22px; font-size: 13.5px; }
+    .price-list li { padding: 5px 0; display: flex; gap: 8px; }
+    .price-list li::before { content: "✓"; color: var(--ok); font-weight: 900; }
+    .pay-note { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+    .mig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 22px; }
+    .mig-card {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+
+    /* Contact / Demo Form */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--slate); }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+      font-family: inherit; background: #fff; color: var(--text);
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    footer {
+      background: var(--navy); color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 13px; margin-top: 64px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-badge">OM</span>
+      <span>OddoMotive <small style="font-weight:500;color:#94a3b8;font-size:12px;">by Oddo-Motive Services LLC</small></span>
+    </a>
+    <nav class="nav-actions">
+      <a class="nav-link" href="#walkthrough">Interactive Demo</a>
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="tel:+17722610595" style="color:#fcd34d;">&#128222; (772) 261-0595</a>
+      <a class="btn btn-amber btn-sm" href="#pricing">Subscribe Now</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="pill">Oddo-Motive Services LLC &middot; Built by Working Shop Ops Managers</div>
+      <h1>Run Your Entire Auto or Fleet Repair Shop &mdash; Without Paying $500/Mo for Bloated Software</h1>
+      <p>
+        <strong>OddoMotive Shop OS</strong> replaces messy spreadsheets and overpriced shop suites:
+        clean separated Labor &amp; Parts invoicing, smart bank statement matching (with custom fleet-company support like Holman, Element &amp; Enterprise),
+        per-job tech payroll + check verification + 1099-NEC, and instant Card / Apple Pay checkout &mdash; backed by white-glove QuickBooks migration.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#walkthrough" id="btn-start-webinar" style="font-size:16px;padding:13px 24px;">&#9654; Watch &amp; Try Interactive Walkthrough</a>
+        <a class="btn btn-outline-light" href="#pricing" style="font-size:16px;padding:13px 24px;">View Plans &amp; Founding 5 Offer</a>
+      </div>
+      <div class="hero-subline">
+        Questions or want a live 5-minute walkthrough? Call or text Joe directly at
+        <a href="tel:+17722610595">(772) 261-0595</a> or <a href="#contact">request a callback</a>.
+      </div>
+    </div>
+  </div>
+
+  <div class="proof-bar">
+    <div class="proof-grid">
+      <div class="proof-item"><strong>$99&ndash;$179/mo</strong><span>vs. $350&ndash;$650/mo for Shopmonkey / Tekmetric / Fullbay</span></div>
+      <div class="proof-item"><strong>Smart Bank &amp; Fleet Match</strong><span>Matches bank deposits &amp; custom fleet companies (Holman, etc.)</span></div>
+      <div class="proof-item"><strong>Tech Payroll + 1099-NEC</strong><span>Per-job tech assignment + cleared bank check verification</span></div>
+      <div class="proof-item"><strong>White-Glove Migration</strong><span>We transfer your QuickBooks customers, vehicles, parts &amp; A/R</span></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE GUIDED WALKTHROUGH / WEBINAR -->
+  <section id="walkthrough">
+    <div class="sec-head">
+      <h2>Interactive Product Walkthrough &amp; Live Workflow Tutorial</h2>
+      <p>Hit <strong>Play Auto-Walkthrough</strong> for a guided webinar tour (optional voice narration included), or click any step and interact directly with the screens below.</p>
+    </div>
+
+    <div class="tour-shell">
+      <div class="tour-bar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge b-warn" id="tour-status-badge">Interactive Mode</span>
+          <strong style="font-size:14px;">OddoMotive Shop OS &mdash; Guided Demo</strong>
+        </div>
+        <div class="tour-controls">
+          <button type="button" class="btn btn-sm btn-amber" id="btn-tour-play">&#9654; Play Auto-Walkthrough</button>
+          <button type="button" class="btn btn-sm btn-outline-light" id="btn-tour-voice">&#128263; Voice Narration: OFF</button>
+          <button type="button" class="btn btn-sm btn-outline-light" id="btn-tour-prev">&larr; Prev</button>
+          <button type="button" class="btn btn-sm btn-outline-light" id="btn-tour-next">Next &rarr;</button>
+        </div>
+      </div>
+      <div class="tour-progress-track"><div class="tour-progress-fill" id="tour-progress"></div></div>
+
+      <div class="tour-steps-strip" id="tour-tabs"></div>
+
+      <div class="tour-body">
+        <div class="tour-narrator">
+          <div>
+            <div class="narrator-step-num" id="narr-step-label">STEP 1 OF 7</div>
+            <h3 id="narr-title">Shop Monitor Dashboard</h3>
+            <p id="narr-body"></p>
+            <div class="try-it-tip" id="narr-tip"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);">
+            <a class="btn btn-sm btn-amber" href="#pricing" style="flex:1;">Lock In Founding $99/mo</a>
+            <a class="btn btn-sm btn-outline-light" href="#contact" style="flex:1;">Book 1-on-1 Demo</a>
+          </div>
+        </div>
+        <div class="tour-stage">
+          <div class="mock-chrome">
+            <div class="mock-header">
+              <span id="mock-win-title">OddoMotive Shop OS &mdash; Shop Monitor</span>
+              <span style="color:#4ade80;font-size:11px;">&#9679; Live Interactive Preview</span>
+            </div>
+            <div class="mock-content" id="mock-stage-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="sec-head">
+      <h2>Built for Independent Auto Shops, Mobile Mechanics &amp; Commercial Fleets</h2>
+      <p>Whether you service everyday passenger cars, work vans, or commercial trucks &mdash; everything your bays and front office need in one fast, clean system.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="card">
+        <div class="feat-icon">&#9874;</div>
+        <h3>Separated Jobs &amp; Parts Invoicing</h3>
+        <p>Keep internal part costs and part numbers strictly in the Parts table while Labor rows stay clean with Assigned Tech, Hours, and Rate. Auto-calculates Shop Supplies with required state disclosures.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon">&#128179;</div>
+        <h3>Bank Statement Monitor &amp; Fleet Matching</h3>
+        <p>Upload your monthly bank CSV &mdash; OddoMotive flags credits matching unpaid invoices, supports custom matching for fleet management companies (Holman, Element, Enterprise, etc.), and spots duplicate vendor charges.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon">&#36;</div>
+        <h3>Per-Job Tech Payroll &amp; 1099-NEC Prep</h3>
+        <p>Assign different techs to different jobs on the same vehicle, support flat-rate or split commission pay, verify cleared bank payroll check numbers automatically, and export CPA-ready 1099-NEC totals.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon">&#9951;</div>
+        <h3>Oil Change, PM &amp; Inspection Tracking</h3>
+        <p>Interactive Shop Monitor tracks upcoming oil changes, preventive maintenance intervals (miles &amp; days), state/DOT inspections, and complete per-vehicle part &amp; repair history.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon">&#128241;</div>
+        <h3>Email Invoices &amp; Mobile Pay QR</h3>
+        <p>Email branded invoices with a green Pay Online button, or pull up OddoMotive Mobile Pay on your phone to flash a scannable QR code for instant Apple Pay, Google Pay, or Card checkout.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon">&#9745;</div>
+        <h3>Monthly Sales Tax &amp; Disposal Audit</h3>
+        <p>1-click monthly sales tax breakdown (Gross, Exempt, Taxable, State + County surtax) plus automatic battery &amp; shop fee checks so month-end tax filing takes minutes instead of hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI CALCULATOR -->
+  <section id="roi">
+    <div class="calc-box">
+      <div>
+        <div class="pill" style="margin-bottom:10px;">Shop Savings Calculator</div>
+        <h2 style="margin:0 0 12px;font-size:26px;">See What OddoMotive Saves Your Shop Every Year</h2>
+        <label>
+          Current Shop Software + QuickBooks Cost: <strong id="lbl-cur-cost">$490/mo</strong>
+          <input type="range" id="rng-cur-cost" min="150" max="900" step="10" value="490" />
+        </label>
+        <label>
+          Admin Hours Saved / Week (Payroll, A/R, Tax): <strong id="lbl-hrs">6 hrs/wk</strong>
+          <input type="range" id="rng-hrs" min="2" max="15" step="1" value="6" />
+        </label>
+        <label>
+          Monthly Invoices Processed: <strong id="lbl-invs">80 / mo</strong>
+          <input type="range" id="rng-invs" min="20" max="250" step="5" value="80" />
+        </label>
+      </div>
+      <div class="calc-stat">
+        <div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;">Estimated Annual Software + Time Savings</div>
+        <div class="calc-big" id="out-savings">$16,212 / yr</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-top:12px;" id="out-breakdown"></div>
+        <div style="margin-top:16px;">
+          <a class="btn btn-amber" href="#pricing" style="width:100%;">Lock In Your Shop Plan &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING WITH LIVE STRIPE PAYMENT LINKS -->
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Simple, Transparent Pricing &mdash; Instant Stripe Checkout</h2>
+      <p>No per-user seat fees. Own 100% of your data, keep direct bank payouts, and switch seamlessly with white-glove migration.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div>
+          <span class="price-badge">Founding 5 Shops Offer</span>
+          <h3>Founding Shop Plan</h3>
+          <div class="price-amt">$99 <small>/ month locked</small></div>
+          <div class="price-sub">For our first 5 partner repair shops &middot; Rate locked for life</div>
+          <ul class="price-list">
+            <li>Unlimited Work Orders, Customers &amp; Vehicles</li>
+            <li>Dedicated Cloud Hosting + Daily Backups</li>
+            <li>Bank Smart Match &amp; Custom Fleet Matching (Holman, etc.)</li>
+            <li>Per-Job Tech Payroll + Check # Verification + 1099-NEC</li>
+            <li>Branded Print &amp; Email Invoices + Mobile Pay QR</li>
+            <li>Eligible for Discounted $500 White-Glove Migration</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-amber" style="width:100%;" href="https://buy.stripe.com/5kQfZi01o9NZfkC7Nw1Fe00" target="_blank" rel="noopener">Subscribe Now &mdash; $99/mo</a>
+          <div class="pay-note">Secure Stripe checkout &middot; Card, Apple Pay, Google Pay</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="price-badge" style="background:#e0f2fe;color:#075985;">Most Popular</span>
+          <h3>Standard Repair Shop</h3>
+          <div class="price-amt">$179 <small>/ month</small></div>
+          <div class="price-sub">Independent auto, light-duty &amp; commercial fleet repair shops</div>
+          <ul class="price-list">
+            <li>Everything in Founding Shop</li>
+            <li>QuickBooks Online Read-Only Auto-Sync</li>
+            <li>Maintenance, Service Interval &amp; Inspection Tracking</li>
+            <li>Monthly Sales Tax &amp; Battery Disposal Audit</li>
+            <li>Direct Stripe Bank Payouts + Shop Supplies Automation</li>
+            <li>Custom Branded Print &amp; Email Templates</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-dark" style="width:100%;" href="https://buy.stripe.com/5kQfZi01o1hta0id7Q1Fe01" target="_blank" rel="noopener">Subscribe Now &mdash; $179/mo</a>
+          <div class="pay-note">Cancel anytime &middot; Zero per-user fees</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="price-badge" style="background:#f1f5f9;color:#334155;">High Volume</span>
+          <h3>Multi-Bay / Multi-Site Pro</h3>
+          <div class="price-amt">$249 <small>/ month</small></div>
+          <div class="price-sub">Busy multi-bay auto shops &amp; mobile service operations</div>
+          <ul class="price-list">
+            <li>Everything in Standard Repair Shop</li>
+            <li>Unlimited Technicians, Bays &amp; Service Writers</li>
+            <li>Custom Service Presets &amp; Parts Catalog Setup</li>
+            <li>Custom Fleet Management Reconciliation Rules</li>
+            <li>Priority Direct Onboarding &amp; Remote Support</li>
+            <li>Dedicated Cloud Instance &amp; Automated Upgrades</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-outline" style="width:100%;" href="https://buy.stripe.com/8x2aEY29w8JVegy7Nw1Fe02" target="_blank" rel="noopener">Subscribe Now &mdash; $249/mo</a>
+          <div class="pay-note">Secure Stripe checkout &middot; Instant activation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- White-Glove Migration Stripe Payment Links -->
+    <div class="mig-grid">
+      <div class="mig-card">
+        <div>
+          <span class="price-badge">One-Time Setup &middot; Founding Offer</span>
+          <h3 style="margin:4px 0 6px;color:#78350f;">White-Glove Data Migration &mdash; $500</h3>
+          <p style="margin:0;font-size:13.5px;color:#92400e;">
+            Discounted one-time transfer for our Founding 5 shops. We migrate your QuickBooks Online or spreadsheet customers,
+            vehicles, parts catalog, open Past Due A/R, and custom invoice branding &mdash; ready to bill on Day 1.
+          </p>
+        </div>
+        <a class="btn btn-dark" href="https://buy.stripe.com/5kQaEYaG21hta0i9VE1Fe03" target="_blank" rel="noopener">Pay Founding Migration Deposit &mdash; $500</a>
+      </div>
+
+      <div class="mig-card" style="background:#f8fafc;border-color:var(--border);">
+        <div>
+          <span class="price-badge" style="background:#e0f2fe;color:#075985;">One-Time Setup &middot; Standard</span>
+          <h3 style="margin:4px 0 6px;">Full Data Migration &amp; Bank Audit &mdash; $750</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--muted);">
+            Complete historical QuickBooks migration + bank statement reconciliation, custom fleet-company matching setup
+            (Holman, Element, Enterprise, etc.), payroll check matching, and 1-on-1 staff handoff.
+          </p>
+        </div>
+        <a class="btn btn-outline" href="https://buy.stripe.com/8x214oaG2gcn1tM6Js1Fe04" target="_blank" rel="noopener">Pay Standard Migration Deposit &mdash; $750</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ODDO-MOTIVE SERVICES UMBRELLA -->
+  <section id="services">
+    <div class="sec-head">
+      <h2>More Than One App &mdash; Oddo-Motive Services LLC</h2>
+      <p>OddoMotive Shop OS is just the beginning. We partner directly with repair shop owners to modernize operations, clean up messy books, and build custom tools that save real money.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="card">
+        <h3>1. OddoMotive Shop OS</h3>
+        <p>Our flagship cloud shop management platform built for speed, clean invoicing, payroll accuracy, and real-world repair workflows.</p>
+      </div>
+      <div class="card">
+        <h3>2. White-Glove QBO &amp; Bank Cleanup</h3>
+        <p>Untangle years of messy QuickBooks A/R, reconcile bank statements against open invoices, and verify technician payroll &amp; 1099 totals.</p>
+      </div>
+      <div class="card">
+        <h3>3. Custom Shop Workflows &amp; Future Tools</h3>
+        <p>Need custom fleet billing rules, mobile payment terminals, or custom operational automations? We build directly alongside working shop owners.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / REQUEST DEMO -->
+  <section id="contact">
+    <div class="sec-head">
+      <h2>Book a Live 5-Minute Demo or Lock In a Founding Spot</h2>
+      <p>No high-pressure sales calls &mdash; talk directly with Joe, the shop operations manager who built OddoMotive.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card">
+        <h3 style="margin-top:0;">Direct Line &mdash; Call or Text</h3>
+        <p style="margin-bottom:14px;">Prefer to text or talk shop for 2 minutes? Reach our business line directly:</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          <a class="btn btn-amber" href="tel:+17722610595">&#128222; Call (772) 261-0595</a>
+          <a class="btn btn-outline" href="sms:+17722610595?body=Hi%20Joe%2C%20I%27d%20like%20to%20see%20a%20demo%20of%20OddoMotive%20Shop%20OS.">&#128172; Text (772) 261-0595</a>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">
+          <strong>Email:</strong> <a href="mailto:oddomotive.joe@gmail.com" style="color:var(--info);font-weight:700;">oddomotive.joe@gmail.com</a><br/>
+          <strong>Company:</strong> Oddo-Motive Services LLC &middot; South Florida (serving shops nationwide)
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Request a Callback or Custom Migration Quote</h3>
+        <form id="demo-form" action="https://formsubmit.co/oddomotive.joe@gmail.com" method="POST" class="form-grid">
+          <input type="hidden" name="_subject" value="New OddoMotive Shop OS Demo Request!" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <label class="field">
+            <span>Your Name *</span>
+            <input type="text" name="name" required placeholder="John Smith" />
+          </label>
+          <label class="field">
+            <span>Repair Shop Name *</span>
+            <input type="text" name="shop_name" required placeholder="Precision Auto &amp; Fleet" />
+          </label>
+          <label class="field">
+            <span>Best Phone # *</span>
+            <input type="tel" name="phone" required placeholder="(561) 555-0199" />
+          </label>
+          <label class="field">
+            <span>Email *</span>
+            <input type="email" name="email" required placeholder="owner@yourshop.com" />
+          </label>
+          <label class="field">
+            <span>Current Software</span>
+            <select name="current_software">
+              <option>QuickBooks + Spreadsheets / Paper</option>
+              <option>Shopmonkey</option>
+              <option>Tekmetric</option>
+              <option>Fullbay / Mitchell1</option>
+              <option>Other / Starting Fresh</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Interested Plan</span>
+            <select name="plan">
+              <option>Founding 5 Shop ($99/mo + $500 Migration)</option>
+              <option>Standard Repair Shop ($179/mo)</option>
+              <option>Multi-Bay Pro ($249/mo)</option>
+              <option>Just Want a 5-Min Live Demo</option>
+            </select>
+          </label>
+          <label class="field full">
+            <span>Anything specific you want to see? (Optional)</span>
+            <textarea name="notes" rows="2" placeholder="e.g. QBO migration, fleet company matching, tech payroll splits..."></textarea>
+          </label>
+          <div class="field full">
+            <button type="submit" class="btn btn-dark" id="btn-submit-lead" style="width:100%;">Send Demo Request &rarr;</button>
+            <div id="lead-msg" style="font-size:12.5px;margin-top:6px;display:none;"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Oddo-Motive Services LLC</strong> &middot; OddoMotive Shop OS &middot; Call/Text <a href="tel:+17722610595" style="color:#fcd34d;">(772) 261-0595</a> &middot;
+    <a href="mailto:oddomotive.joe@gmail.com" style="color:#fcd34d;">oddomotive.joe@gmail.com</a><br/>
+    <span style="font-size:12px;">&copy; 2026 Oddo-Motive Services LLC. All rights reserved.</span>
+  </footer>
+
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. Interactive 7-Step Guided Walkthrough / Webinar Engine
+    // -----------------------------------------------------------------------
+    const demoState = {
+      step: 0,
+      playing: false,
+      voiceOn: false,
+      timer: null,
+      monitorFilter: "ALL",
+      woHasExtraJob: false,
+      woShopSupplies: true,
+      bankMatched: false,
+      payrollView: "slip", // "slip" | "1099"
+    };
+
+    const STEPS = [
+      {
+        short: "1. Shop Monitor",
+        title: "Live Shop Monitor & Interactive KPI Alerts",
+        winTitle: "OddoMotive Shop OS — Shop Monitor",
+        body: "See every active bay, unpaid balance, expiring inspection, and upcoming oil/PM service in one screen. Every KPI block is clickable — click any alert to instantly filter the queue.",
+        tip: "Try it: Click the KPI cards on the right (Past Due, Expiring Inspections, or Due PM) to filter the live shop table!",
+        speak: "Welcome to OddoMotive Shop OS. Step one is the Shop Monitor. Every metric card at the top is clickable so you can jump straight to open bay jobs, past due invoices, expiring inspections, or upcoming oil changes.",
+        render() {
+          const rows = [
+            { wo: "#1042", cust: "Metro Plumbing Vans", veh: "2020 Ford Transit #14", tag: "open", badge: "In Progress", bcls: "b-info", amt: "$642.50" },
+            { wo: "#1039", cust: "Apex Commercial Fleet", veh: "2019 Freightliner M2", tag: "pastdue", badge: "Past Due (12d)", bcls: "b-err", amt: "$1,420.00" },
+            { wo: "#1038", cust: "Sarah Jenkins", veh: "2021 Honda CR-V", tag: "pm", badge: "Oil / PM Due", bcls: "b-warn", amt: "$145.00" },
+            { wo: "#1036", cust: "Coastal Landscaping", veh: "2022 Ford F-550", tag: "insp", badge: "Inspection Due (6d)", bcls: "b-warn", amt: "$185.00" },
+          ];
+          const filtered = demoState.monitorFilter === "ALL" ? rows : rows.filter(r => r.tag === demoState.monitorFilter);
+          const kpi = (id, lbl, val) => `
+            <button type="button" class="mock-kpi ${demoState.monitorFilter === id ? "selected" : ""}" data-mflt="${id}">
+              <small>${lbl}</small><strong>${val}</strong>
+            </button>`;
+          return `
+            <div class="mock-kpis">
+              ${kpi("ALL", "All Active", "4")}
+              ${kpi("open", "In Bays Now", "1")}
+              ${kpi("pastdue", "Past Due A/R", "$1,420")}
+              ${kpi("insp", "Inspections Due", "1")}
+              ${kpi("pm", "Oil / PM Due", "1")}
+            </div>
+            <table class="mock-table">
+              <thead><tr><th>WO #</th><th>Customer</th><th>Vehicle</th><th>Status</th><th class="num">Total</th></tr></thead>
+              <tbody>
+                ${filtered.map(r => `<tr><td><strong>${r.wo}</strong></td><td>${r.cust}</td><td>${r.veh}</td><td><span class="badge ${r.bcls}">${r.badge}</span></td><td class="num"><strong>${r.amt}</strong></td></tr>`).join("")}
+              </tbody>
+            </table>
+          `;
+        },
+        bind(el) {
+          el.querySelectorAll("[data-mflt]").forEach(b => b.addEventListener("click", () => {
+            demoState.monitorFilter = b.dataset.mflt;
+            renderStep();
+          }));
+        }
+      },
+      {
+        short: "2. Work Order Desk",
+        title: "Separated Jobs & Parts + Auto Shop Supplies",
+        winTitle: "Work Order #1042 — Metro Plumbing Vans (2020 Ford Transit)",
+        body: "Labor and Parts live in clean separate sections. Internal part costs and part numbers never clutter your Labor lines. Assign different techs to different jobs on the same vehicle while Shop Supplies auto-calculate.",
+        tip: "Try it: Click '+ Add Brake Flush Job' or toggle 'Auto Shop Supplies' on the right to watch the invoice total recalculate live!",
+        speak: "Step two is the Work Order Desk. Labor and Parts stay cleanly separated so customers never see internal part numbers or costs on labor rows, and Shop Supplies calculate automatically as you add jobs.",
+        render() {
+          const labor = [
+            { desc: "Front Brake Pads & Rotors Replacement", tech: "Carlos M.", hrs: 1.5, rate: 165 },
+            { desc: "Synthetic Oil & Filter Service + Multipoint Check", tech: "Devon R.", hrs: 0.75, rate: 165 },
+          ];
+          if (demoState.woHasExtraJob) {
+            labor.push({ desc: "Brake Fluid Flush & Bleed", tech: "Devon R.", hrs: 0.5, rate: 165 });
+          }
+          const parts = [
+            { pno: "BRK-9912", desc: "Heavy-Duty Ceramic Brake Pad & Rotor Kit", qty: 1, cost: 118, price: 224 },
+            { pno: "FLT-5W30", desc: "Full Synthetic 5W-30 Oil & Filter Pack", qty: 1, cost: 34, price: 72 },
+          ];
+          const labTot = labor.reduce((s, l) => s + l.hrs * l.rate, 0);
+          const partTot = parts.reduce((s, p) => s + p.qty * p.price, 0);
+          const sub = labTot + partTot;
+          const supplies = demoState.woShopSupplies ? Math.min(85, Math.max(15, Number((sub * 0.035).toFixed(2)))) : 0;
+          const tax = Number(((sub + supplies) * 0.07).toFixed(2));
+          const grand = sub + supplies + tax;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span class="badge b-info">Status: In Progress</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" id="demo-toggle-job">${demoState.woHasExtraJob ? "− Remove Brake Flush" : "+ Add Brake Flush Job"}</button>
+                <button type="button" class="btn btn-sm btn-outline" id="demo-toggle-sup">Shop Supplies: ${demoState.woShopSupplies ? "AUTO ON" : "OFF"}</button>
+              </div>
+            </div>
+            <div style="font-weight:800;font-size:11px;color:#475569;text-transform:uppercase;margin-bottom:4px;">Jobs / Services (Labor — No Internal Cost/Part #)</div>
+            <table class="mock-table" style="margin-bottom:10px;">
+              <thead><tr><th>Service Description</th><th>Assigned Tech</th><th class="num">Hrs</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                ${labor.map(l => `<tr><td>${l.desc}</td><td><span class="badge b-ok">${l.tech}</span></td><td class="num">${l.hrs.toFixed(2)}</td><td class="num">$${l.rate.toFixed(2)}</td><td class="num"><strong>$${(l.hrs*l.rate).toFixed(2)}</strong></td></tr>`).join("")}
+              </tbody>
+            </table>
+            <div style="font-weight:800;font-size:11px;color:#475569;text-transform:uppercase;margin-bottom:4px;">Parts</div>
+            <table class="mock-table" style="margin-bottom:10px;">
+              <thead><tr><th>Part #</th><th>Description</th><th class="num">Qty</th><th class="num">Cost (Int.)</th><th class="num">Price</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                ${parts.map(p => `<tr><td style="font-family:monospace;">${p.pno}</td><td>${p.desc}</td><td class="num">${p.qty}</td><td class="num" style="color:#64748b;">$${p.cost.toFixed(2)}</td><td class="num">$${p.price.toFixed(2)}</td><td class="num"><strong>$${(p.qty*p.price).toFixed(2)}</strong></td></tr>`).join("")}
+              </tbody>
+            </table>
+            <div style="display:flex;justify-content:flex-end;gap:18px;font-size:12.5px;background:#f8fafc;padding:10px 12px;border-radius:8px;border:1px solid #e2e8f0;flex-wrap:wrap;">
+              <span>Subtotal: <strong>$${sub.toFixed(2)}</strong></span>
+              <span>Shop Supplies: <strong>$${supplies.toFixed(2)}</strong></span>
+              <span>Tax (7%): <strong>$${tax.toFixed(2)}</strong></span>
+              <span style="font-size:14px;color:#0f172a;">Total: <strong>$${grand.toFixed(2)}</strong></span>
+            </div>
+          `;
+        },
+        bind(el) {
+          el.querySelector("#demo-toggle-job")?.addEventListener("click", () => { demoState.woHasExtraJob = !demoState.woHasExtraJob; renderStep(); });
+          el.querySelector("#demo-toggle-sup")?.addEventListener("click", () => { demoState.woShopSupplies = !demoState.woShopSupplies; renderStep(); });
+        }
+      },
+      {
+        short: "3. Tech Payroll & 1099",
+        title: "Instant Tech Payroll, Check Verification & 1099-NEC",
+        winTitle: "OddoMotive Shop OS — Tech Payroll & 1099-NEC Prep",
+        body: "Because techs are assigned right on each job line, weekly payroll slips calculate automatically. Upload your bank CSV and OddoMotive verifies exact cleared check numbers and preps CPA-ready 1099-NEC totals.",
+        tip: "Try it: Toggle between 'Weekly Payroll Slip' and 'Year-End 1099-NEC Summary' on the right!",
+        speak: "Step three is Technician Payroll and 1099 prep. Weekly slips build automatically from each assigned job, cleared bank check numbers are verified against your bank statement, and year-end 1099 totals export in one click.",
+        render() {
+          const is1099 = demoState.payrollView === "1099";
+          return `
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <button type="button" class="btn btn-sm ${!is1099 ? "btn-dark" : "btn-outline"}" id="pv-slip">Weekly Payroll Slip</button>
+              <button type="button" class="btn btn-sm ${is1099 ? "btn-dark" : "btn-outline"}" id="pv-1099">Year-End 1099-NEC Prep</button>
+            </div>
+            ${!is1099 ? `
+              <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <div><span class="badge b-ok">Bank Verified: Check #2392</span> <strong style="margin-left:6px;">$981.50</strong> cleared 01/16</div>
+                <span style="font-size:11.5px;color:#166534;">Exact penny match to bank statement</span>
+              </div>
+              <table class="mock-table">
+                <thead><tr><th>Job / WO</th><th>Vehicle</th><th>Service</th><th class="num">Credited Hrs</th><th class="num">Split Rate</th><th class="num">Tech Pay</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>#1042</strong></td><td>2020 Ford Transit</td><td>Front Brakes &amp; Rotors</td><td class="num">1.50</td><td class="num">$82.50</td><td class="num"><strong>$123.75</strong></td></tr>
+                  <tr><td><strong>#1040</strong></td><td>2018 Chevy Silverado</td><td>Alternator &amp; Belt R&amp;R</td><td class="num">2.50</td><td class="num">$82.50</td><td class="num"><strong>$206.25</strong></td></tr>
+                  <tr><td><strong>#1037</strong></td><td>2019 Freightliner M2</td><td>Suspension &amp; Shocks</td><td class="num">7.90</td><td class="num">$82.50</td><td class="num"><strong>$651.50</strong></td></tr>
+                </tbody>
+              </table>
+            ` : `
+              <table class="mock-table">
+                <thead><tr><th>Technician</th><th class="num">Jobs</th><th class="num">1099-NEC Box 1</th><th class="num">Bank Checks Verified</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Carlos M.</strong></td><td class="num">214</td><td class="num"><strong>$58,341.85</strong></td><td class="num">$58,341.85 (45)</td><td><span class="badge b-ok">1099-NEC Ready</span></td></tr>
+                  <tr><td><strong>Devon R.</strong></td><td class="num">168</td><td class="num"><strong>$32,948.35</strong></td><td class="num">$32,948.35 (36)</td><td><span class="badge b-ok">1099-NEC Ready</span></td></tr>
+                  <tr><td><strong>Sam T.</strong></td><td class="num">132</td><td class="num"><strong>$25,722.23</strong></td><td class="num">$25,722.23 (32)</td><td><span class="badge b-ok">1099-NEC Ready</span></td></tr>
+                </tbody>
+              </table>
+            `}
+          `;
+        },
+        bind(el) {
+          el.querySelector("#pv-slip")?.addEventListener("click", () => { demoState.payrollView = "slip"; renderStep(); });
+          el.querySelector("#pv-1099")?.addEventListener("click", () => { demoState.payrollView = "1099"; renderStep(); });
+        }
+      },
+      {
+        short: "4. Bank Smart Match",
+        title: "Bank Statement Monitor & Custom Fleet Matching",
+        winTitle: "OddoMotive Shop OS — Bank Monitor & Smart Match",
+        body: "Stop hunting through bank statements for missed payments. Smart Match suggests deposits that match open invoices — including custom matching for fleet companies like Holman, Element & Enterprise — and flags duplicate vendor debits.",
+        tip: "Try it: Click 'Approve & Mark Paid' on the matched deposit below to see the ask-and-verify flow in action!",
+        speak: "Step four is Bank Smart Match. Drop in your bank CSV and OddoMotive asks you to approve deposits that match open invoices, supports custom matching for fleet companies like Holman or Element, and flags duplicate vendor charges.",
+        render() {
+          return `
+            <div style="font-weight:800;font-size:11px;color:#166534;text-transform:uppercase;margin-bottom:6px;">Suggested Invoice Matches (Ask &amp; Verify)</div>
+            <div style="border:1px solid ${demoState.bankMatched ? "#86efac" : "#fde68a"};background:${demoState.bankMatched ? "#f0fdf4" : "#fffbeb"};border-radius:8px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong>ACH Deposit: $1,349.14</strong> <span class="badge b-info">Fleet Account Match</span><br/>
+                <span style="font-size:12px;color:#475569;">Matches Open Invoice <strong>#1039 (Apex Commercial Fleet &mdash; $1,420.00)</strong> after fleet admin fee.</span>
+              </div>
+              ${demoState.bankMatched
+                ? `<span class="badge b-ok" style="font-size:12px;padding:5px 10px;">&#10003; Approved &mdash; Invoice #1039 PAID</span>`
+                : `<button type="button" class="btn btn-sm btn-ok" id="btn-demo-approve">Approve &amp; Mark Paid</button>`}
+            </div>
+            <div style="font-weight:800;font-size:11px;color:#991b1b;text-transform:uppercase;margin-bottom:6px;">Debit Monitor Alerts</div>
+            <table class="mock-table">
+              <thead><tr><th>Date</th><th>Vendor Description</th><th class="num">Amount</th><th>Alert Flag</th></tr></thead>
+              <tbody>
+                <tr><td>Dec 18</td><td>CHECKCARD AUTO PARTS SUPPLY #441</td><td class="num"><strong>$1,185.40</strong></td><td><span class="badge b-err">Possible Duplicate (&le;3d)</span></td></tr>
+                <tr><td>Dec 17</td><td>CHECKCARD AUTO PARTS SUPPLY #441</td><td class="num"><strong>$1,185.40</strong></td><td><span class="badge b-warn">Large Parts Debit</span></td></tr>
+              </tbody>
+            </table>
+          `;
+        },
+        bind(el) {
+          el.querySelector("#btn-demo-approve")?.addEventListener("click", () => { demoState.bankMatched = true; renderStep(); });
+        }
+      },
+      {
+        short: "5. Email & Mobile Pay",
+        title: "Branded Email Invoices & Instant Mobile Pay QR",
+        winTitle: "OddoMotive Shop OS — Customer Checkout & Mobile Pay",
+        body: "Customize your invoice template with your shop logo and terms. Customers click the green Pay Online button in their email — or scan a QR code right on your phone at the counter or roadside to pay with Apple Pay, Google Pay, or Card.",
+        tip: "Direct payouts: Customer payments go straight into your shop's connected bank account via Stripe.",
+        speak: "Step five is customer checkout. Send branded invoices straight from your shop email with a Pay Online button, or flash a Mobile Pay QR code on your phone for instant Apple Pay, Google Pay, or card payments.",
+        render() {
+          return `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+              <div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#fff;">
+                <div style="font-weight:800;font-size:13px;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px;">YOUR SHOP NAME &mdash; INVOICE #1042</div>
+                <div style="font-size:12px;color:#475569;margin-bottom:8px;">Hi Metro Plumbing, your 2020 Ford Transit is ready for pickup.</div>
+                <div style="font-size:12px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:10px;">
+                  <div>Labor (2.25 hrs): <strong>$371.25</strong></div>
+                  <div>Parts (2 items): <strong>$296.00</strong></div>
+                  <div>Shop Supplies + Tax: <strong>$71.75</strong></div>
+                  <div style="font-size:14px;margin-top:4px;border-top:1px solid #cbd5e1;padding-top:4px;">Balance Due: <strong>$739.00</strong></div>
+                </div>
+                <div style="background:#16a34a;color:#fff;text-align:center;padding:8px;border-radius:6px;font-weight:800;font-size:12.5px;">Pay $739.00 Online Now &rarr;</div>
+              </div>
+              <div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#0f172a;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+                <div style="font-size:11px;color:#fcd34d;font-weight:800;text-transform:uppercase;">OddoMotive Mobile Pay</div>
+                <div style="font-size:14px;font-weight:800;margin:4px 0 10px;">Scan to Pay Invoice #1042</div>
+                <div style="width:116px;height:116px;background:#fff;border-radius:8px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:10px;">
+                  <div style="background:#0f172a;"></div><div style="background:#0f172a;"></div><div></div><div style="background:#0f172a;"></div><div style="background:#0f172a;"></div>
+                  <div style="background:#0f172a;"></div><div></div><div style="background:#0f172a;"></div><div></div><div style="background:#0f172a;"></div>
+                  <div></div><div style="background:#0f172a;"></div><div style="background:#0f172a;"></div><div style="background:#0f172a;"></div><div></div>
+                  <div style="background:#0f172a;"></div><div></div><div style="background:#0f172a;"></div><div></div><div style="background:#0f172a;"></div>
+                  <div style="background:#0f172a;"></div><div style="background:#0f172a;"></div><div></div><div style="background:#0f172a;"></div><div style="background:#0f172a;"></div>
+                </div>
+                <div style="font-size:11.5px;color:#cbd5e1;">Apple Pay &middot; Google Pay &middot; Visa / MC / Amex<br/>Auto-marks invoice Paid in 4 seconds</div>
+              </div>
+            </div>
+          `;
+        },
+        bind() {}
+      },
+      {
+        short: "6. Sales Tax & Fees",
+        title: "2-Minute Monthly Sales Tax & Battery Disposal Report",
+        winTitle: "OddoMotive Shop OS — Monthly Tax & Disposal Audit",
+        body: "Pull Gross Sales, Tax-Exempt Sales, Taxable Sales, State + County Surtax, and Battery Disposal Fees for any month on Accrual or Cash basis — and catch any battery sold without its disposal fee before filing.",
+        tip: "Exports straight to CSV or prints cleanly for your bookkeeper or CPA.",
+        speak: "Step six is monthly tax prep. Pull gross, exempt, and taxable sales plus state and county tax and battery disposal audits in one click, ready for your bookkeeper or state filing.",
+        render() {
+          return `
+            <div class="mock-kpis">
+              <div class="mock-kpi"><small>Gross Sales</small><strong>$68,420</strong></div>
+              <div class="mock-kpi"><small>Exempt Sales</small><strong>$11,200</strong></div>
+              <div class="mock-kpi"><small>Taxable Sales</small><strong>$57,220</strong></div>
+              <div class="mock-kpi"><small>Tax Collected (7%)</small><strong style="color:#16a34a;">$4,005.40</strong></div>
+            </div>
+            <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;background:#f8fafc;font-size:12.5px;">
+              <div style="font-weight:800;margin-bottom:6px;">Battery Disposal Fee Cross-Check</div>
+              <div>Batteries sold this month: <strong>14 units</strong> &middot; Disposal fees billed: <strong>14 ($21.00)</strong> &middot; <span class="badge b-ok">0 Missing Fees</span></div>
+            </div>
+          `;
+        },
+        bind() {}
+      },
+      {
+        short: "7. White-Glove Switch",
+        title: "Switch From QuickBooks Without Losing a Single Record",
+        winTitle: "OddoMotive White-Glove Onboarding & Migration",
+        body: "The #1 reason shops stay stuck paying $500/mo is fear of switching. We handle 100% of your migration — importing your QuickBooks customers, vehicles, parts catalog, open Past Due A/R, and custom presets over a weekend.",
+        tip: "Ready to switch? Lock in our Founding 5 rate ($99/mo) below or call/text Joe at (772) 261-0595.",
+        speak: "Finally, step seven is our white-glove switch. You never have to retype old customers or parts. We migrate your QuickBooks history, vehicles, parts, and open invoices over a weekend so you open Monday morning ready to bill.",
+        render() {
+          return `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;">
+                <span class="badge b-info" style="font-size:13px;">1</span>
+                <div><strong>Export or Connect QuickBooks (Read-Only)</strong><div style="font-size:12px;color:#475569;">We never modify or delete anything in your existing QuickBooks.</div></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;">
+                <span class="badge b-info" style="font-size:13px;">2</span>
+                <div><strong>We Migrate, Deduplicate &amp; Brand Your Shop (48 Hrs)</strong><div style="font-size:12px;color:#475569;">Customers, vehicles, parts pricing, open A/R, logo templates &amp; custom fleet rules loaded and verified.</div></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #86efac;border-radius:8px;background:#f0fdf4;">
+                <span class="badge b-ok" style="font-size:13px;">3</span>
+                <div><strong>Monday Morning Go-Live + Direct Support</strong><div style="font-size:12px;color:#166534;">Dedicated cloud URL, daily encrypted backups, automatic updates, and direct support from Joe &amp; team.</div></div>
+              </div>
+            </div>
+          `;
+        },
+        bind() {}
+      },
+    ];
+
+    const tabsEl = document.getElementById("tour-tabs");
+    function renderTabs() {
+      tabsEl.innerHTML = STEPS.map((s, i) => `
+        <button type="button" class="step-tab ${i === demoState.step ? "active" : ""}" data-step="${i}">${s.short}</button>
+      `).join("");
+      tabsEl.querySelectorAll(".step-tab").forEach(b => b.addEventListener("click", () => {
+        stopAutoPlay();
+        demoState.step = Number(b.dataset.step);
+        renderStep(true);
+      }));
+    }
+
+    function speakText(text) {
+      if (!demoState.voiceOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.03;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function renderStep(shouldSpeak = false) {
+      const s = STEPS[demoState.step];
+      renderTabs();
+      document.getElementById("narr-step-label").textContent = `STEP ${demoState.step + 1} OF ${STEPS.length}`;
+      document.getElementById("narr-title").textContent = s.title;
+      document.getElementById("narr-body").textContent = s.body;
+      document.getElementById("narr-tip").innerHTML = `<strong>&#128161; </strong>${s.tip}`;
+      document.getElementById("mock-win-title").textContent = s.winTitle;
+      document.getElementById("tour-progress").style.width = `${((demoState.step + 1) / STEPS.length) * 100}%`;
+      const stage = document.getElementById("mock-stage-content");
+      stage.innerHTML = s.render();
+      s.bind(stage);
+      if (shouldSpeak) speakText(s.speak);
+    }
+
+    function stopAutoPlay() {
+      demoState.playing = false;
+      if (demoState.timer) { clearInterval(demoState.timer); demoState.timer = null; }
+      const btn = document.getElementById("btn-tour-play");
+      const badge = document.getElementById("tour-status-badge");
+      if (btn) btn.innerHTML = "&#9654; Play Auto-Walkthrough";
+      if (badge) { badge.textContent = "Interactive Mode"; badge.className = "badge b-warn"; }
+    }
+
+    function startAutoPlay() {
+      demoState.playing = true;
+      const btn = document.getElementById("btn-tour-play");
+      const badge = document.getElementById("tour-status-badge");
+      if (btn) btn.innerHTML = "&#9208; Pause Walkthrough";
+      if (badge) { badge.textContent = "Auto-Playing Tour"; badge.className = "badge b-ok"; }
+      speakText(STEPS[demoState.step].speak);
+      demoState.timer = setInterval(() => {
+        demoState.step = (demoState.step + 1) % STEPS.length;
+        renderStep(true);
+      }, 8500);
+    }
+
+    document.getElementById("btn-tour-play").addEventListener("click", () => {
+      if (demoState.playing) stopAutoPlay();
+      else startAutoPlay();
+    });
+    document.getElementById("btn-start-webinar").addEventListener("click", () => {
+      if (!demoState.playing) startAutoPlay();
+    });
+    document.getElementById("btn-tour-prev").addEventListener("click", () => {
+      stopAutoPlay();
+      demoState.step = (demoState.step - 1 + STEPS.length) % STEPS.length;
+      renderStep(true);
+    });
+    document.getElementById("btn-tour-next").addEventListener("click", () => {
+      stopAutoPlay();
+      demoState.step = (demoState.step + 1) % STEPS.length;
+      renderStep(true);
+    });
+    document.getElementById("btn-tour-voice").addEventListener("click", () => {
+      demoState.voiceOn = !demoState.voiceOn;
+      const b = document.getElementById("btn-tour-voice");
+      b.innerHTML = demoState.voiceOn ? "&#128266; Voice Narration: ON" : "&#128263; Voice Narration: OFF";
+      if (demoState.voiceOn) speakText(STEPS[demoState.step].speak);
+      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    renderStep(false);
+
+    // -----------------------------------------------------------------------
+    // 2. Savings Calculator
+    // -----------------------------------------------------------------------
+    const rngCost = document.getElementById("rng-cur-cost");
+    const rngHrs = document.getElementById("rng-hrs");
+    const rngInvs = document.getElementById("rng-invs");
+    function updateCalc() {
+      const cur = Number(rngCost.value);
+      const hrs = Number(rngHrs.value);
+      const invs = Number(rngInvs.value);
+      document.getElementById("lbl-cur-cost").textContent = `$${cur}/mo`;
+      document.getElementById("lbl-hrs").textContent = `${hrs} hrs/wk`;
+      document.getElementById("lbl-invs").textContent = `${invs} / mo`;
+      const swSave = Math.max(0, (cur - 179) * 12);
+      const timeSave = hrs * 40 * 52;
+      const total = swSave + timeSave;
+      document.getElementById("out-savings").textContent = `$${total.toLocaleString()} / yr`;
+      document.getElementById("out-breakdown").textContent =
+        `$${swSave.toLocaleString()}/yr lower software bill + $${timeSave.toLocaleString()}/yr in reclaimed manager time (${invs} invoices/mo).`;
+    }
+    rngCost.addEventListener("input", updateCalc);
+    rngHrs.addEventListener("input", updateCalc);
+    rngInvs.addEventListener("input", updateCalc);
+    updateCalc();
+
+    // -----------------------------------------------------------------------
+    // 3. Demo Request Form (AJAX FormSubmit to oddomotive.joe@gmail.com)
+    // -----------------------------------------------------------------------
+    document.getElementById("demo-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-submit-lead");
+      const msg = document.getElementById("lead-msg");
+      const form = e.target;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      msg.style.display = "none";
+      try {
+        const fd = new FormData(form);
+        const res = await fetch("https://formsubmit.co/ajax/oddomotive.joe@gmail.com", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: fd,
+        });
+        if (!res.ok) throw new Error("Form relay unavailable");
+        form.reset();
+        msg.style.display = "block";
+        msg.style.color = "#166534";
+        msg.textContent = "Sent! Joe will reach out shortly — or call/text (772) 261-0595 anytime.";
+      } catch {
+        const fd = new FormData(form);
+        const subj = encodeURIComponent(`OddoMotive Demo Request - ${fd.get("shop_name") || "Repair Shop"}`);
+        const body = encodeURIComponent(
+          `Name: ${fd.get("name")}\nShop: ${fd.get("shop_name")}\nPhone: ${fd.get("phone")}\nEmail: ${fd.get("email")}\nCurrent Software: ${fd.get("current_software")}\nPlan: ${fd.get("plan")}\nNotes: ${fd.get("notes")}`
+        );
+        window.location.href = `mailto:oddomotive.joe@gmail.com?subject=${subj}&body=${body}`;
+        msg.style.display = "block";
+        msg.style.color = "#1e40af";
+        msg.textContent = "Opening your email app to send to oddomotive.joe@gmail.com — or text (772) 261-0595 directly.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Demo Request →";
+      }
+    });
+  </script>
+</body>
+</html>
