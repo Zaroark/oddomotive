@@ -7,23 +7,28 @@
   <meta name="description" content="OddoMotive Shop OS by Oddo-Motive Services LLC — Work orders, separated labor &amp; parts invoicing, bank smart matching, per-job tech payroll &amp; 1099-NEC, Mobile Pay QR, and white-glove QuickBooks migration." />
   <style>
     :root {
-      --navy: #0f172a;
-      --slate: #1e293b;
-      --slate2: #334155;
-      --amber: #f59e0b;
-      --amber-dark: #d97706;
-      --bg: #f8fafc;
+      /* Japanese Sanzo Wada Kincha (金茶) & Plum Harmony Palette */
+      --navy: #2b1022;
+      --slate: #441936;
+      --slate2: #7c2d57;
+      --plum: #7c2d57;
+      --amber: #c88620;
+      --amber-dark: #a86d14;
+      --terracotta: #c25a34;
+      --sage: #aeb18a;
+      --sage-soft: #f2f2e8;
+      --bg: #f6f5f0;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --ok: #16a34a;
-      --ok-bg: #dcfce7;
-      --warn-bg: #fef3c7;
-      --info: #2563eb;
-      --info-bg: #dbeafe;
-      --err: #dc2626;
-      --err-bg: #fee2e2;
+      --text: #26101e;
+      --muted: #5c4b55;
+      --border: #dfdcd5;
+      --ok: #3f6b3c;
+      --ok-bg: #e7f1e4;
+      --warn-bg: #f9edd3;
+      --info: #7c2d57;
+      --info-bg: #f5e6ee;
+      --err: #b84226;
+      --err-bg: #fceae5;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -38,7 +43,7 @@
 
     /* Topbar */
     .topbar {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(43, 16, 34, 0.96);
       backdrop-filter: blur(8px);
       color: #fff;
       padding: 12px 24px;
@@ -48,7 +53,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(200, 134, 32, 0.25);
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -68,23 +73,24 @@
       font-family: inherit;
     }
     .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 6px; }
-    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber { background: var(--amber); color: #fff; }
     .btn-amber:hover { background: var(--amber-dark); color: #fff; }
-    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.32); }
-    .btn-outline-light:hover { background: rgba(255,255,255,.1); }
-    .btn-dark { background: var(--navy); color: #fff; }
-    .btn-dark:hover { background: var(--slate); }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+    .btn-outline-light:hover { background: rgba(255,255,255,.12); }
+    .btn-dark { background: var(--plum); color: #fff; }
+    .btn-dark:hover { background: var(--navy); }
     .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-ok:hover { background: #15803d; }
+    .btn-outline:hover { background: var(--sage-soft); }
+    .btn-ok { background: var(--terracotta); color: #fff; }
+    .btn-ok:hover { background: #a34725; }
 
     /* Hero */
     .hero {
-      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 65%);
+      background: linear-gradient(135deg, #2b1022 0%, #5b2042 52%, #7c2d57 100%);
       color: #fff;
       padding: 64px 24px 78px;
       text-align: center;
+      border-bottom: 4px solid var(--amber);
     }
     .hero-inner { max-width: 920px; margin: 0 auto; }
     .pill {
@@ -115,11 +121,11 @@
 
     /* Interactive Guided Webinar / Walkthrough Player */
     .tour-shell {
-      background: #0f172a;
+      background: #2b1022;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid #1e293b;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      border: 1px solid #441936;
+      box-shadow: 0 20px 50px rgba(43, 16, 34, 0.24);
       color: #fff;
     }
     .tour-bar {
@@ -127,27 +133,27 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 20px;
-      background: #1e293b;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: #3d1630;
+      border-bottom: 1px solid rgba(255,255,255,.1);
       gap: 12px;
       flex-wrap: wrap;
     }
     .tour-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .tour-progress-track { height: 4px; background: rgba(255,255,255,.12); width: 100%; }
+    .tour-progress-track { height: 4px; background: rgba(255,255,255,.14); width: 100%; }
     .tour-progress-fill { height: 100%; background: var(--amber); width: 14.28%; transition: width .3s ease; }
 
     .tour-steps-strip {
       display: flex;
       overflow-x: auto;
-      background: #111c33;
+      background: #240d1d;
       border-bottom: 1px solid rgba(255,255,255,.08);
       padding: 8px 14px;
       gap: 6px;
     }
     .step-tab {
       background: transparent;
-      color: #94a3b8;
-      border: 1px solid rgba(255,255,255,.12);
+      color: #d6c5cf;
+      border: 1px solid rgba(255,255,255,.16);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
@@ -157,8 +163,8 @@
       font-family: inherit;
       transition: .15s;
     }
-    .step-tab:hover { color: #fff; border-color: rgba(255,255,255,.35); }
-    .step-tab.active { background: var(--amber); color: var(--navy); border-color: var(--amber); }
+    .step-tab:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+    .step-tab.active { background: var(--amber); color: #fff; border-color: var(--amber); }
 
     .tour-body {
       display: grid;
@@ -169,7 +175,7 @@
       .tour-body { grid-template-columns: 1fr; }
     }
     .tour-narrator {
-      background: #131f38;
+      background: #36132a;
       padding: 22px;
       border-right: 1px solid rgba(255,255,255,.08);
       display: flex;
@@ -177,19 +183,19 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .narrator-step-num { font-size: 11px; font-weight: 800; color: #fcd34d; text-transform: uppercase; letter-spacing: .06em; }
+    .narrator-step-num { font-size: 11px; font-weight: 800; color: #f4c97a; text-transform: uppercase; letter-spacing: .06em; }
     .tour-narrator h3 { margin: 6px 0 10px; font-size: 20px; line-height: 1.25; }
-    .tour-narrator p { margin: 0 0 12px; font-size: 14px; color: #cbd5e1; }
+    .tour-narrator p { margin: 0 0 12px; font-size: 14px; color: #e9dce4; }
     .try-it-tip {
-      background: rgba(245,158,11,.12);
-      border: 1px solid rgba(245,158,11,.35);
+      background: rgba(174, 177, 138, 0.16);
+      border: 1px solid rgba(174, 177, 138, 0.42);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 12.5px;
-      color: #fde68a;
+      color: #f3f3dc;
     }
     .tour-stage {
-      background: #f1f5f9;
+      background: #efede6;
       color: var(--text);
       padding: 18px;
       display: flex;
@@ -201,13 +207,13 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 6px 20px rgba(15,23,42,.08);
+      box-shadow: 0 6px 20px rgba(43,16,34,.08);
       flex: 1;
       display: flex;
       flex-direction: column;
     }
     .mock-header {
-      background: #0f172a;
+      background: #2b1022;
       color: #fff;
       padding: 10px 14px;
       display: flex;
@@ -243,7 +249,7 @@
       box-shadow: 0 2px 6px rgba(15,23,42,.04);
     }
     .feat-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: #fef3c7; color: #b45309;
+      width: 40px; height: 40px; border-radius: 10px; background: var(--info-bg); color: var(--plum);
       display: grid; place-items: center; font-size: 20px; font-weight: 800; margin-bottom: 12px;
     }
     .card h3 { margin: 0 0 8px; font-size: 17px; }
@@ -251,13 +257,13 @@
 
     /* Calculator */
     .calc-box {
-      background: var(--navy); color: #fff; border-radius: 16px; padding: 28px;
+      background: linear-gradient(135deg, #2b1022 0%, #5c2142 100%); color: #fff; border-radius: 16px; padding: 28px;
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: center;
     }
-    .calc-box label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .calc-box label { display: block; font-size: 13px; color: #e9dce4; margin-bottom: 12px; }
     .calc-box input[type="range"] { width: 100%; accent-color: var(--amber); margin-top: 4px; }
-    .calc-stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px; }
-    .calc-big { font-size: 36px; font-weight: 900; color: #4ade80; line-height: 1.1; }
+    .calc-stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 20px; }
+    .calc-big { font-size: 36px; font-weight: 900; color: #d8dfad; line-height: 1.1; }
 
     /* Pricing */
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch; }
@@ -427,6 +433,11 @@
         <div class="feat-icon">&#128241;</div>
         <h3>Email Invoices &amp; Mobile Pay QR</h3>
         <p>Email branded invoices with a green Pay Online button, or pull up OddoMotive Mobile Pay on your phone to flash a scannable QR code for instant Apple Pay, Google Pay, or Card checkout.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon">&#127912;</div>
+        <h3>Custom Shop Colors, Fonts &amp; Templates</h3>
+        <p>Match your own shop branding &mdash; pick from Japanese color-book palettes or set custom app colors, fonts, invoice layouts, logos, and email templates in seconds.</p>
       </div>
       <div class="card">
         <div class="feat-icon">&#9745;</div>
