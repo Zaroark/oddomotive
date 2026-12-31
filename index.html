@@ -622,25 +622,25 @@
 
       <div class="card">
         <h3 style="margin-top:0;">Request a Callback or Custom Migration Quote</h3>
-        <form id="demo-form" action="https://formsubmit.co/oddomotive.joe@gmail.com" method="POST" class="form-grid">
+        <form id="demo-form" action="https://formsubmit.co/oddomotive.joe@gmail.com" method="POST" class="form-grid" autocomplete="off">
           <input type="hidden" name="_subject" value="New OddoMotive Shop OS Demo Request!" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
           <label class="field">
             <span>Your Name *</span>
-            <input type="text" name="name" required placeholder="John Smith" />
+            <input type="text" name="name" required placeholder="John Smith" autocomplete="off" />
           </label>
           <label class="field">
             <span>Repair Shop Name *</span>
-            <input type="text" name="shop_name" required placeholder="Precision Auto &amp; Fleet" />
+            <input type="text" name="shop_name" required placeholder="Precision Auto &amp; Fleet" autocomplete="off" />
           </label>
           <label class="field">
             <span>Best Phone # *</span>
-            <input type="tel" name="phone" required placeholder="(561) 555-0199" />
+            <input type="tel" name="phone" required placeholder="(561) 555-0199" autocomplete="off" />
           </label>
           <label class="field">
             <span>Email *</span>
-            <input type="email" name="email" required placeholder="owner@yourshop.com" />
+            <input type="email" name="email" required placeholder="owner@yourshop.com" autocomplete="off" />
           </label>
           <label class="field">
             <span>Current Software</span>
@@ -978,14 +978,67 @@
       }));
     }
 
-    function speakText(text) {
-      if (!demoState.voiceOn || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.rate = 1.03;
-        window.speechSynthesis.speak(u);
-      } catch {}
+    let selectedVoice = null;
+    let currentAudio = null;
+
+    function pickNaturalVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const en = voices.filter(v => /^en[-_]/i.test(v.lang));
+      const pool = en.length ? en : voices;
+      const rank = (v) => {
+        const n = (v.name || "").toLowerCase();
+        if (n.includes("andrew") && n.includes("natural")) return 100;
+        if (n.includes("brian") && n.includes("natural")) return 98;
+        if (n.includes("ava") && n.includes("natural")) return 96;
+        if (n.includes("guy") && n.includes("natural")) return 95;
+        if (n.includes("jenny") && n.includes("natural")) return 94;
+        if (n.includes("aria") && n.includes("natural")) return 93;
+        if (n.includes("natural") || n.includes("neural") || n.includes("online")) return 90;
+        if (n.includes("premium") || n.includes("enhanced")) return 85;
+        if (n.includes("google us english")) return 82;
+        if (n.includes("google uk english")) return 78;
+        if (n.includes("samantha") || n.includes("alex") || n.includes("karen") || n.includes("daniel")) return 72;
+        if (n.includes("david") || n.includes("zira") || n.includes("mark")) return 15;
+        return 40;
+      };
+      const sorted = [...pool].sort((a, b) => rank(b) - rank(a));
+      selectedVoice = sorted[0] || null;
+      return selectedVoice;
+    }
+
+    if ("speechSynthesis" in window) {
+      pickNaturalVoice();
+      window.speechSynthesis.onvoiceschanged = () => pickNaturalVoice();
+    }
+
+    function stopNarration() {
+      if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {} currentAudio = null; }
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+    }
+
+    function speakText(text, stepIdx) {
+      if (!demoState.voiceOn) return;
+      stopNarration();
+      // Prefer real studio MP3 clip (./audio/step1.mp3 .. step7.mp3) if present, else best natural neural voice
+      const audio = new Audio(`./audio/step${stepIdx + 1}.mp3`);
+      let fellBack = false;
+      const runSpeech = () => {
+        if (fellBack || !demoState.voiceOn || !("speechSynthesis" in window)) return;
+        fellBack = true;
+        try {
+          const v = selectedVoice || pickNaturalVoice();
+          const u = new SpeechSynthesisUtterance(text);
+          if (v) { u.voice = v; u.lang = v.lang; }
+          u.rate = 0.96;
+          u.pitch = 0.99;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      };
+      audio.onerror = runSpeech;
+      currentAudio = audio;
+      audio.play().catch(runSpeech);
     }
 
     function renderStep(shouldSpeak = false) {
@@ -1000,7 +1053,7 @@
       const stage = document.getElementById("mock-stage-content");
       stage.innerHTML = s.render();
       s.bind(stage);
-      if (shouldSpeak) speakText(s.speak);
+      if (shouldSpeak) speakText(s.speak, demoState.step);
     }
 
     function stopAutoPlay() {
@@ -1018,11 +1071,11 @@
       const badge = document.getElementById("tour-status-badge");
       if (btn) btn.innerHTML = "&#9208; Pause Walkthrough";
       if (badge) { badge.textContent = "Auto-Playing Tour"; badge.className = "badge b-ok"; }
-      speakText(STEPS[demoState.step].speak);
+      speakText(STEPS[demoState.step].speak, demoState.step);
       demoState.timer = setInterval(() => {
         demoState.step = (demoState.step + 1) % STEPS.length;
         renderStep(true);
-      }, 8500);
+      }, 9500);
     }
 
     document.getElementById("btn-tour-play").addEventListener("click", () => {
@@ -1046,10 +1099,22 @@
       demoState.voiceOn = !demoState.voiceOn;
       const b = document.getElementById("btn-tour-voice");
       b.innerHTML = demoState.voiceOn ? "&#128266; Voice Narration: ON" : "&#128263; Voice Narration: OFF";
-      if (demoState.voiceOn) speakText(STEPS[demoState.step].speak);
-      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (demoState.voiceOn) speakText(STEPS[demoState.step].speak, demoState.step);
+      else stopNarration();
     });
     renderStep(false);
+
+    // Clear contact form fields cleanly on every page load / browser refresh (F5)
+    function clearDemoForm() {
+      const f = document.getElementById("demo-form");
+      if (!f) return;
+      f.reset();
+      f.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea').forEach((el) => {
+        el.value = "";
+      });
+    }
+    clearDemoForm();
+    window.addEventListener("pageshow", clearDemoForm);
 
     // -----------------------------------------------------------------------
     // 2. Savings Calculator
