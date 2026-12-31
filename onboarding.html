@@ -6,18 +6,21 @@
   <title>OddoMotive Shop OS — Shop Onboarding &amp; Data Migration Portal</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --slate: #1e293b;
-      --amber: #f59e0b;
-      --amber-dark: #d97706;
-      --bg: #f8fafc;
+      --navy: #2b1022;
+      --slate: #441936;
+      --plum: #7c2d57;
+      --amber: #c88620;
+      --amber-dark: #a86d14;
+      --terracotta: #c25a34;
+      --sage: #aeb18a;
+      --bg: #f6f5f0;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --ok: #16a34a;
-      --ok-bg: #dcfce7;
-      --info-bg: #dbeafe;
+      --text: #26101e;
+      --muted: #5c4b55;
+      --border: #dfdcd5;
+      --ok: #3f6b3c;
+      --ok-bg: #e7f1e4;
+      --info-bg: #f5e6ee;
     }
     * { box-sizing: border-box; }
     body {
@@ -44,12 +47,13 @@
     }
     .wrap { max-width: 920px; margin: 28px auto 64px; padding: 0 18px; }
     .hero-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #2b1022 0%, #612346 100%);
       color: #fff;
       border-radius: 16px;
       padding: 26px 28px;
       margin-bottom: 22px;
-      box-shadow: 0 14px 36px rgba(15,23,42,.15);
+      border-bottom: 4px solid var(--amber);
+      box-shadow: 0 14px 36px rgba(43,16,34,.18);
     }
     .pill {
       display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
@@ -101,10 +105,10 @@
       padding: 12px 20px; border-radius: 8px; font-weight: 800; font-size: 15px;
       border: none; cursor: pointer; font-family: inherit; text-decoration: none;
     }
-    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber { background: var(--amber); color: #fff; }
     .btn-amber:hover { background: var(--amber-dark); color: #fff; }
-    .btn-dark { background: var(--navy); color: #fff; }
-    .btn-dark:hover { background: var(--slate); }
+    .btn-dark { background: var(--plum); color: #fff; }
+    .btn-dark:hover { background: var(--navy); }
     .done-box {
       display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px;
       padding: 18px; margin-top: 14px; color: #166534; font-size: 14px;
