@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OddoMotive Shop OS — Shop Onboarding &amp; Data Migration Portal</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --info-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 8px; background: var(--amber); color: var(--navy);
+      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+    }
+    .wrap { max-width: 920px; margin: 28px auto 64px; padding: 0 18px; }
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 36px rgba(15,23,42,.15);
+    }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px;
+    }
+    .pill-ok { background: #16a34a; color: #fff; }
+    .pill-amber { background: var(--amber); color: var(--navy); }
+    .hero-banner h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); }
+    .hero-banner p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+
+    .steps-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px;
+    }
+    .step-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .step-box strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .step-box span { font-size: 12px; color: var(--muted); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      box-shadow: 0 2px 8px rgba(15,23,42,.04); margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 18px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .sec-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--slate); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 18px 0 12px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--slate); }
+    .field.full { grid-column: 1 / -1; }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; font-family: inherit; color: var(--text); background: #fff;
+    }
+    .checks-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .check-item { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; }
+    .security-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px;
+      font-size: 12.5px; color: #1e3a8a; margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 20px; border-radius: 8px; font-weight: 800; font-size: 15px;
+      border: none; cursor: pointer; font-family: inherit; text-decoration: none;
+    }
+    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber:hover { background: var(--amber-dark); color: #fff; }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .btn-dark:hover { background: var(--slate); }
+    .done-box {
+      display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px;
+      padding: 18px; margin-top: 14px; color: #166534; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-badge">OM</span>
+      <span>OddoMotive Shop OS &mdash; Onboarding Portal</span>
+    </a>
+    <div style="font-size:13px;color:#cbd5e1;">
+      Need help right now? Call or text Joe: <a href="tel:+17722610595" style="color:#fcd34d;font-weight:800;text-decoration:none;">(772) 261-0595</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-banner">
+      <span class="pill pill-ok" id="banner-pill">Welcome to OddoMotive</span>
+      <h1 id="banner-title">Let's Provision Your OddoMotive Shop OS</h1>
+      <p id="banner-desc">
+        Complete this 2-minute Shop Setup &amp; Data Migration form below. Our team will provision your exact edition,
+        migrate your existing records cleanly, and send your dedicated shop access link &amp; welcome packet within 24&ndash;48 hours.
+      </p>
+    </div>
+
+    <div class="steps-bar">
+      <div class="step-box">
+        <strong>1. Submit Shop Profile (2 min)</strong>
+        <span>Tell us your shop branding, rates, techs, and what data you want transferred.</span>
+      </div>
+      <div class="step-box">
+        <strong>2. Secure Data Migration</strong>
+        <span>For QuickBooks Online, we send an official 1-click Read-Only Connect link &mdash; never share passwords.</span>
+      </div>
+      <div class="step-box">
+        <strong>3. Live Handoff &amp; Go-Live</strong>
+        <span>We verify all open A/R &amp; settings, connect Stripe bank payouts, and hand you the keys.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Shop Setup &amp; Data Migration Intake Form</h2>
+      <div class="sub">Sent directly to Oddo-Motive Services LLC so we can configure your exact edition and transfer your data with zero downtime.</div>
+
+      <form id="intake-form" action="https://formsubmit.co/oddomotive.joe@gmail.com" method="POST">
+        <input type="hidden" name="_subject" id="inp-subject" value="New OddoMotive Paid Shop Onboarding Intake!" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="payment_confirmed" id="inp-paid" value="no" />
+
+        <div class="sec-title">1. Subscription Edition &amp; Hosting Preference</div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Selected Edition / Package *</span>
+            <select name="edition" id="sel-edition" required>
+              <option value="trial">14-Day Free Trial ($0 Today)</option>
+              <option value="founding">Founding Shop Plan ($99/mo Locked)</option>
+              <option value="standard">Standard Repair Shop ($179/mo)</option>
+              <option value="pro">Multi-Bay / Multi-Site Pro ($249/mo)</option>
+              <option value="migration_500">Founding White-Glove Migration ($500)</option>
+              <option value="migration_750">Standard White-Glove Migration ($750)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>How Do You Want to Run OddoMotive? *</span>
+            <select name="hosting_mode" required>
+              <option value="Dedicated Cloud URL (Recommended)">Dedicated Cloud URL (Access from any PC/Tablet/Phone)</option>
+              <option value="Local Shop PC Standalone + Cloud Sync">Standalone Shop PC App (Windows Installer)</option>
+              <option value="Not sure - recommend best option">Not sure &mdash; recommend best option on our call</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sec-title">2. Shop Identity &amp; Billing Defaults</div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Repair Shop Legal / DBA Name *</span>
+            <input type="text" name="shop_name" required placeholder="e.g. Precision Auto &amp; Fleet Repair LLC" />
+          </label>
+          <label class="field">
+            <span>Owner / Ops Manager Name *</span>
+            <input type="text" name="contact_name" required placeholder="Your full name" />
+          </label>
+          <label class="field">
+            <span>Best Phone # (Call/Text) *</span>
+            <input type="tel" name="phone" required placeholder="(561) 555-0199" />
+          </label>
+          <label class="field">
+            <span>Billing / Admin Email *</span>
+            <input type="email" name="email" required placeholder="owner@yourshop.com" />
+          </label>
+          <label class="field full">
+            <span>Shop Street Address (for printed &amp; emailed invoices) *</span>
+            <input type="text" name="shop_address" required placeholder="123 Industrial Way, City, State ZIP" />
+          </label>
+          <label class="field">
+            <span>Standard Shop Labor Rate ($/hr) *</span>
+            <input type="number" step="0.50" name="labor_rate" value="165" required />
+          </label>
+          <label class="field">
+            <span>Local Sales Tax Rate (%) *</span>
+            <input type="number" step="0.01" name="tax_rate" value="7.0" required />
+          </label>
+        </div>
+
+        <div class="sec-title">3. Technicians &amp; Payroll Setup</div>
+        <div class="form-grid">
+          <label class="field full">
+            <span>Technicians &amp; Pay Structure (e.g. 50/50 split, flat rate, hourly)</span>
+            <textarea name="technicians" rows="2" placeholder="e.g. Carlos (50/50 labor split), Devon ($35/hr flat rate), Sam (hourly)..."></textarea>
+          </label>
+          <label class="field full">
+            <span>Fleet Management Companies You Bill (Optional &mdash; for custom Bank Smart Match)</span>
+            <input type="text" name="fleet_companies" placeholder="e.g. Holman / ARI, Element, Enterprise Fleet, Wheels, or Retail Only" />
+          </label>
+        </div>
+
+        <div class="sec-title">4. Data Migration Details (No Passwords Needed!)</div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Current Invoicing / Shop Software *</span>
+            <select name="current_software">
+              <option>QuickBooks Online (QBO)</option>
+              <option>QuickBooks Desktop</option>
+              <option>Shopmonkey</option>
+              <option>Tekmetric</option>
+              <option>Fullbay / Mitchell1</option>
+              <option>Excel / Paper / Invoices</option>
+              <option>Starting Fresh (Blank Slate — No Migration Needed)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Best Day &amp; Time for 15-Min Handoff Call *</span>
+            <input type="text" name="best_call_time" required placeholder="e.g. Tomorrow 9:00 AM EST or Call/Text ASAP" />
+          </label>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--slate);margin-bottom:6px;">What data do you want us to transfer?</div>
+          <div class="checks-grid">
+            <label class="check-item"><input type="checkbox" name="migrate_customers" value="Yes" checked /> Customers &amp; Contact Info</label>
+            <label class="check-item"><input type="checkbox" name="migrate_vehicles" value="Yes" checked /> Vehicles / Fleet Units &amp; VINs</label>
+            <label class="check-item"><input type="checkbox" name="migrate_parts" value="Yes" checked /> Parts Catalog &amp; Pricing</label>
+            <label class="check-item"><input type="checkbox" name="migrate_ar" value="Yes" checked /> Open / Past Due Invoices (A/R)</label>
+            <label class="check-item"><input type="checkbox" name="migrate_bank" value="Yes" /> Bank Statements (Smart Match &amp; Checks)</label>
+            <label class="check-item"><input type="checkbox" name="migrate_logo" value="Yes" checked /> Custom Branded Invoice Template</label>
+          </div>
+        </div>
+
+        <div class="security-box">
+          <strong>&#128274; Security Guarantee — Never Type Passwords Here:</strong>
+          For QuickBooks Online, we will send you an official <strong>1-click Read-Only Intuit OAuth Connect link</strong> during setup (we never ask for your QuickBooks or bank login password). If you already have CSV/Excel exports or your shop logo ready, simply reply to our confirmation email with those files attached!
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-amber" id="btn-submit-intake" style="flex:1;min-width:240px;">Complete Onboarding &amp; Start Setup &rarr;</button>
+          <a href="./" class="btn btn-dark" style="font-size:13.5px;padding:12px 16px;">&larr; Back to OddoMotive</a>
+        </div>
+
+        <div class="done-box" id="done-box">
+          <strong>&#10003; Onboarding Received!</strong><br/>
+          Joe and the OddoMotive team have your shop details and will reach out at your requested time (usually within a few hours) with your live shop access and 1-click QuickBooks Read-Only migration link.<br/><br/>
+          <strong>Have your shop logo or CSV exports ready right now?</strong> Email them directly to
+          <a href="mailto:oddomotive.joe@gmail.com" style="color:#166534;font-weight:800;">oddomotive.joe@gmail.com</a> or text Joe at <strong>(772) 261-0595</strong>.
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const qs = new URLSearchParams(location.search);
+    const plan = (qs.get("plan") || "trial").toLowerCase();
+    const paid = qs.get("paid") === "1";
+    const code = (qs.get("code") || "").toUpperCase();
+
+    const LABELS = {
+      trial: {
+        pill: paid ? "14-Day Free Trial Activated ($0 Today)" : (code ? `VIP Free Trial Invite (${code})` : "Start Your 14-Day Free Trial"),
+        title: "Your 14-Day OddoMotive Free Trial Is Ready to Configure!",
+        desc: "Fill out your shop profile below so we can provision your dedicated 14-day blank-slate trial (zero charge today — cancel anytime during your 14 days).",
+      },
+      founding: {
+        pill: paid ? "Payment Confirmed · Founding 5 Shop ($99/mo)" : "Founding 5 Shop Setup ($99/mo)",
+        title: "Welcome to the Founding 5! Let's Set Up Your Shop",
+        desc: "Your $99/mo lifetime Founding rate is locked in. Complete your shop profile & migration checklist below and we'll get you live within 24–48 hours.",
+      },
+      standard: {
+        pill: paid ? "Payment Confirmed · Standard Edition ($179/mo)" : "Standard Edition Setup ($179/mo)",
+        title: "Welcome to OddoMotive Standard! Let's Configure Your Shop",
+        desc: "Includes QuickBooks Online Read-Only Auto-Sync, Bank Smart Match, Payroll + 1099-NEC, and Monthly Tax Reports. Complete your setup details below.",
+      },
+      pro: {
+        pill: paid ? "Payment Confirmed · Multi-Bay Pro ($249/mo)" : "Multi-Bay Pro Setup ($249/mo)",
+        title: "Welcome to OddoMotive Multi-Bay Pro!",
+        desc: "Priority onboarding unlocked. Fill out your shop details & migration items below and Joe will coordinate your dedicated launch immediately.",
+      },
+      migration_500: {
+        pill: paid ? "Migration Deposit Confirmed ($500)" : "Founding White-Glove Migration ($500)",
+        title: "White-Glove Data Migration — Let's Kick Off Your Transfer!",
+        desc: "Your $500 Founding migration deposit is confirmed. Tell us about your current software and data below so we can start your clean transfer right away.",
+      },
+      migration_750: {
+        pill: paid ? "Migration Deposit Confirmed ($750)" : "Full Data Migration & Bank Audit ($750)",
+        title: "Full White-Glove Migration & Bank Audit — Kickoff Form",
+        desc: "Your $750 migration deposit is confirmed. Complete the checklist below and we'll send your secure Read-Only QuickBooks Connect link right away.",
+      },
+    };
+
+    const meta = LABELS[plan] || LABELS.trial;
+    document.getElementById("banner-pill").textContent = meta.pill;
+    document.getElementById("banner-title").textContent = meta.title;
+    document.getElementById("banner-desc").textContent = meta.desc;
+    const sel = document.getElementById("sel-edition");
+    if (sel && LABELS[plan]) sel.value = plan;
+    document.getElementById("inp-paid").value = paid ? "YES (Stripe Redirect Confirmed)" : (code ? `FREE TRIAL CODE: ${code}` : "Direct Intake");
+    document.getElementById("inp-subject").value = paid
+      ? `PAID OddoMotive Onboarding (${plan.toUpperCase()})!`
+      : `OddoMotive Free Trial / Setup Request (${plan.toUpperCase()})`;
+
+    document.getElementById("intake-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-submit-intake");
+      const done = document.getElementById("done-box");
+      btn.disabled = true;
+      btn.textContent = "Submitting Onboarding...";
+      try {
+        const fd = new FormData(e.target);
+        const res = await fetch("https://formsubmit.co/ajax/oddomotive.joe@gmail.com", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: fd,
+        });
+        if (!res.ok) throw new Error("Relay failed");
+        done.style.display = "block";
+        done.scrollIntoView({ behavior: "smooth", block: "center" });
+        btn.textContent = "✓ Onboarding Submitted!";
+      } catch {
+        const fd = new FormData(e.target);
+        const lines = [];
+        for (const [k, v] of fd.entries()) {
+          if (!k.startsWith("_")) lines.push(`${k}: ${v}`);
+        }
+        window.location.href = `mailto:oddomotive.joe@gmail.com?subject=${encodeURIComponent(fd.get("_subject"))}&body=${encodeURIComponent(lines.join("\n"))}`;
+        done.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Complete Onboarding & Start Setup →";
+      }
+    });
+  </script>
+</body>
+</html>
